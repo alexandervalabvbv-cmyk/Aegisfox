@@ -17,7 +17,7 @@ try {
 }
 
 // ---- EDIT THESE TWO LINES AFTER CREATING YOUR GITHUB REPO ----
-const GITHUB_OWNER = process.env.AEGIS_OWNER || 'CHANGE_ME';
+const GITHUB_OWNER = process.env.AEGIS_OWNER || 'alexandervalabvbv-cmyk';
 const GITHUB_REPO = process.env.AEGIS_REPO || 'aegisfox';
 const MANIFEST_URL =
   `https://raw.githubusercontent.com/${GITHUB_OWNER}/${GITHUB_REPO}/main/update.json`;
