@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AegisFox</title>
+  <link rel="stylesheet" href="styles.css?v=8" />
+</head>
+<body>
+  <!-- TOP BROWSER CHROME -->
+  <header id="browser-chrome">
+    <div id="top-progress-bar" class="top-progress hidden"></div>
+    <!-- Row 1: Clean Firefox Proton Tab Strip (Zero clutter, no RAM text) -->
+    <div id="tab-strip-row">
+      <button id="btn-sidebar-toggle" class="chrome-icon-btn" title="Toggle Sidebar &amp; Bookmarks (Alt+V)">
+        <svg viewBox="0 0 18 18" width="16" height="16" fill="none">
+          <rect x="2" y="3" width="14" height="12" rx="2.4" stroke="currentColor" stroke-width="1.4"/>
+          <line x1="6.5" y1="3" x2="6.5" y2="15" stroke="currentColor" stroke-width="1.4"/>
+        </svg>
+      </button>
+
+      <div id="tabs-container" role="tablist" aria-label="Browser Tabs"></div>
+
+      <div class="tab-actions-group">
+        <button id="btn-new-tab" class="chrome-icon-btn" title="New Tab (Ctrl+T)">
+          <svg viewBox="0 0 16 16" width="14" height="14"><path d="M8 2.5v11M2.5 8h11" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+        </button>
+        <button id="btn-container-menu" class="chrome-icon-btn" title="Open New Container Tab">
+          <span class="container-dots">
+            <i style="background:#38bdf8"></i>
+            <i style="background:#fb923c"></i>
+            <i style="background:#34d399"></i>
+            <i style="background:#c084fc"></i>
+          </span>
+        </button>
+      </div>
+
+      <div class="tab-strip-drag-space"></div>
+    </div>
+
+    <!-- Row 2: Firefox Navigation Bar + AwesomeBar + Extensions Area -->
+    <div id="nav-bar-row">
+      <div class="nav-left-group">
+        <button id="btn-back" class="toolbar-btn" title="Back (Alt+Left)">
+          <svg viewBox="0 0 16 16" width="15" height="15"><path d="M10.2 3.2L5.4 8l4.8 4.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <button id="btn-forward" class="toolbar-btn" title="Forward (Alt+Right)">
+          <svg viewBox="0 0 16 16" width="15" height="15"><path d="M5.8 3.2L10.6 8l-4.8 4.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <button id="btn-reload" class="toolbar-btn" title="Reload (Ctrl+R)">
+          <svg viewBox="0 0 16 16" width="15" height="15"><path d="M13.2 8a5.2 5.2 0 1 1-1.5-3.7M13.3 2.6v2.9h-2.9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <button id="btn-home" class="toolbar-btn" title="Home">
+          <svg viewBox="0 0 16 16" width="15" height="15"><path d="M2.5 7.4L8 2.6l5.5 4.8v6h-3.6V9.7H6.1v3.7H2.5v-6z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+
+      <!-- Firefox AwesomeBar with Engine Switcher + Shield Icon + Autocomplete -->
+      <div class="urlbar-wrapper">
+        <form id="url-form" autocomplete="off">
+          <button type="button" id="btn-engine-picker" class="engine-badge" title="Switch Search Engine">
+            <span id="active-engine-icon">🦊</span>
+          </button>
+
+          <button type="button" id="btn-shields" class="shield-inline-btn active" title="Enhanced Tracking Protection (Active)">
+            <svg viewBox="0 0 16 16" width="14" height="14">
+              <path d="M8 1.5L2.6 3.8v4.1c0 3.5 2.3 6.5 5.4 7.4 3.1-.9 5.4-3.9 5.4-7.4V3.8L8 1.5z" fill="currentColor"/>
+            </svg>
+          </button>
+
+          <span id="container-url-tag" class="container-chip hidden">Personal</span>
+
+          <input
+            id="url-input"
+            type="text"
+            spellcheck="false"
+            placeholder="Search with Aegis Search or enter address…"
+          />
+
+          <button type="button" id="btn-reader-mode" class="url-inline-action" title="Toggle Clean Reader View">
+            <svg viewBox="0 0 16 16" width="14" height="14"><path d="M2.5 3.8h11M2.5 6.8h11M2.5 9.8h7.5M2.5 12.6h9.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </button>
+          <button type="button" id="btn-bookmark" class="url-inline-action" title="Bookmark This Page (Ctrl+D)">
+            <svg viewBox="0 0 16 16" width="14" height="14"><path d="M8 2.2l1.7 3.6 4 .6-2.9 2.8.7 4-3.5-1.9-3.5 1.9.7-4-2.9-2.8 4-.6L8 2.2z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+          </button>
+        </form>
+
+        <!-- AwesomeBar Rich Suggestions Dropdown -->
+        <div id="url-suggestions" class="suggestions-dropdown hidden"></div>
+      </div>
+
+      <!-- Firefox-Style Extensions & Browser Tools Cluster -->
+      <div class="extensions-toolbar">
+        <!-- Pinned Extension 1: Aegis uBlock Shield -->
+        <button id="ext-btn-shields" class="ext-icon-btn" title="Aegis Shield Adblocker">
+          <svg viewBox="0 0 20 20" width="16" height="16" fill="none">
+            <path d="M10 2L3.5 4.8v4.8c0 4.3 2.8 8 6.5 9.2 3.7-1.2 6.5-4.9 6.5-9.2V4.8L10 2z" stroke="currentColor" stroke-width="1.6"/>
+            <path d="M7.4 10.1l1.8 1.8 3.6-3.7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span id="ext-shield-badge" class="ext-badge purple">14</span>
+        </button>
+
+        <!-- Pinned Extension 2: Proton VPN Official-Style Extension Icon -->
+        <button id="ext-btn-proton" class="ext-icon-btn" title="Proton VPN Extension">
+          <svg viewBox="0 0 20 20" width="16" height="16" fill="none">
+            <path d="M4.2 5.5L15.8 7.2L9.4 16.2L4.2 5.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+            <circle cx="15.2" cy="7.2" r="2" fill="#8b5cf6"/>
+          </svg>
+          <span id="ext-vpn-dot" class="ext-status-dot off"></span>
+        </button>
+
+        <!-- Firefox Puzzle Piece: Unified Extensions Manager -->
+        <button id="ext-btn-puzzle" class="ext-icon-btn" title="Extensions">
+          <svg viewBox="0 0 20 20" width="16" height="16" fill="none">
+            <path d="M8.5 3.5a1.8 1.8 0 0 1 3.6 0v.8h2.4a1.2 1.2 0 0 1 1.2 1.2v2.5h-.8a1.8 1.8 0 1 0 0 3.6h.8v2.7a1.2 1.2 0 0 1-1.2 1.2h-2.6v-.8a1.8 1.8 0 1 0-3.6 0v.8H5.5a1.2 1.2 0 0 1-1.2-1.2V11.5h.8a1.8 1.8 0 1 0 0-3.6h-.8V5.5a1.2 1.2 0 0 1 1.2-1.2h3v-.8z" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round"/>
+          </svg>
+        </button>
+
+        <div class="toolbar-divider"></div>
+
+        <!-- Split View -->
+        <button id="btn-split-view" class="toolbar-btn" title="Side-by-Side Split View">
+          <svg viewBox="0 0 16 16" width="15" height="15"><rect x="1.8" y="2.6" width="12.4" height="10.8" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.45"/><line x1="8" y1="2.6" x2="8" y2="13.4" stroke="currentColor" stroke-width="1.45"/></svg>
+        </button>
+
+        <!-- Quick Notes -->
+        <button id="btn-scratchpad" class="toolbar-btn" title="Private Notes">
+          <svg viewBox="0 0 16 16" width="15" height="15"><rect x="2.8" y="2.4" width="10.4" height="11.2" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.45"/><path d="M5.4 5.6h5.2M5.4 8.1h5.2M5.4 10.6h3.2" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/></svg>
+        </button>
+
+        <!-- Firefox Application Menu (Hamburger) -->
+        <button id="btn-app-menu" class="toolbar-btn" title="Open Application Menu">
+          <svg viewBox="0 0 16 16" width="15" height="15"><path d="M2.5 4.2h11M2.5 8h11M2.5 11.8h11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- FLOATING EXTENSION POPOVERS (Just like Firefox WebExtensions!) -->
+
+  <!-- 1. Proton VPN Extension Popover -->
+  <div id="popover-proton" class="ext-popover proton-ext-card hidden">
+    <div class="proton-ext-top">
+      <div class="proton-logo-row">
+        <div class="proton-glyph">
+          <svg viewBox="0 0 20 20" width="16" height="16" fill="none">
+            <path d="M4 5L16 6.8L9.3 16.2L4 5Z" fill="#8b5cf6"/>
+          </svg>
+        </div>
+        <div>
+          <div class="ext-title">Proton VPN</div>
+          <div id="vpn-ext-sub" class="ext-subtitle">Unprotected · Direct</div>
+        </div>
+      </div>
+      <span id="vpn-country-pill" class="proton-tag">FREE</span>
+    </div>
+
+    <div class="proton-power-zone">
+      <button id="btn-vpn-power" class="proton-power-ring" title="Quick Connect / Disconnect">
+        <svg viewBox="0 0 24 24" width="26" height="26" fill="none">
+          <path d="M12 3v9m6.36-5.36a9 9 0 1 1-12.73 0" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>
+      </button>
+      <div id="vpn-state-headline" class="vpn-headline">Disconnected</div>
+      <div id="vpn-ip-line" class="vpn-ip-sub">IP: Unmasked</div>
+    </div>
+
+    <div class="proton-form-body">
+      <label class="ext-label">Server Location</label>
+      <select id="vpn-country-select" class="ext-select">
+        <option value="NL-FREE">🇳🇱 Netherlands — Free Fastest</option>
+        <option value="US-FREE">🇺🇸 United States — Free</option>
+        <option value="JP-FREE">🇯🇵 Japan — Free</option>
+        <option value="RO-FREE">🇷🇴 Romania — Free</option>
+        <option value="PL-FREE">🇵🇱 Poland — Free</option>
+        <option value="CH-SECURE">🇨🇭 Switzerland — Secure Core</option>
+      </select>
+
+      <label class="ext-label">Connection Mode (Windows)</label>
+      <select id="vpn-mode-select" class="ext-select">
+        <option value="proton_app">Proton VPN App Tunnel</option>
+        <option value="wireguard_conf">WireGuard Config (.conf)</option>
+        <option value="socks5">Browser SOCKS5 Proxy</option>
+      </select>
+
+      <div id="vpn-wg-group" class="hidden">
+        <input id="vpn-wg-path" class="ext-input" type="text" placeholder="C:\Users\You\Downloads\wg-NL-FREE.conf" />
+      </div>
+      <div id="vpn-socks-group" class="hidden">
+        <input id="vpn-socks-input" class="ext-input" type="text" value="socks5://127.0.0.1:1080" />
+      </div>
+
+      <div class="ext-toggles">
+        <label class="ext-toggle-item">
+          <span>Kill Switch</span>
+          <input type="checkbox" id="chk-kill-switch" />
+        </label>
+        <label class="ext-toggle-item">
+          <span>WebRTC Leak Block + Quad9 DoH</span>
+          <input type="checkbox" id="chk-webrtc-shield" checked />
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. Aegis Shield Extension Popover -->
+  <div id="popover-shields" class="ext-popover hidden">
+    <div class="ext-pop-header">
+      <div class="ext-title">Aegis Enhanced Protection</div>
+      <div class="ext-subtitle">Active on all sites</div>
+    </div>
+    <div class="shield-counter-box">
+      <div id="shield-pop-count" class="shield-big-num">14</div>
+      <div class="shield-big-label">Trackers &amp; Ads Blocked</div>
+    </div>
+    <div class="ext-toggles">
+      <label class="ext-toggle-item">
+        <span>Block Ads &amp; Analytics</span>
+        <input type="checkbox" id="chk-strict-shields" checked />
+      </label>
+      <label class="ext-toggle-item">
+        <span>HTTPS-Only Mode</span>
+        <input type="checkbox" id="chk-https-only" checked />
+      </label>
+      <label class="ext-toggle-item">
+        <span>Strip Tracking URLs (utm, fbclid)</span>
+        <input type="checkbox" id="chk-strip-params" checked />
+      </label>
+      <label class="ext-toggle-item">
+        <span>Canvas Fingerprint Protection</span>
+        <input type="checkbox" id="chk-fingerprint" checked />
+      </label>
+    </div>
+  </div>
+
+  <!-- 3. Unified Extensions Manager (Puzzle Menu) -->
+  <div id="popover-puzzle" class="ext-popover hidden">
+    <div class="ext-pop-header">
+      <div class="ext-title">Extensions</div>
+      <div class="ext-subtitle">Manage built-in WebExtensions</div>
+    </div>
+    <div class="puzzle-list">
+      <div class="puzzle-row" id="puzzle-open-proton">
+        <div class="puzzle-icon purple-bg">🛡️</div>
+        <div class="puzzle-meta">
+          <div class="puzzle-name">Proton VPN</div>
+          <div class="puzzle-desc">Swiss WireGuard &amp; Proxy Tunnel</div>
+        </div>
+        <span class="puzzle-pill">Pinned</span>
+      </div>
+      <div class="puzzle-row" id="puzzle-open-shields">
+        <div class="puzzle-icon orange-bg">🦊</div>
+        <div class="puzzle-meta">
+          <div class="puzzle-name">Aegis Shield Blocker</div>
+          <div class="puzzle-desc">Network ad, tracker &amp; GPC guard</div>
+        </div>
+        <span class="puzzle-pill">Pinned</span>
+      </div>
+      <div class="puzzle-row" id="puzzle-sleep-tabs">
+        <div class="puzzle-icon emerald-bg">💤</div>
+        <div class="puzzle-meta">
+          <div class="puzzle-name">Auto Tab Suspender</div>
+          <div class="puzzle-desc">Silently unloads idle tabs in background</div>
+        </div>
+        <span class="puzzle-pill">Active</span>
+      </div>
+      <div class="puzzle-row" id="puzzle-dark-reader">
+        <div class="puzzle-icon blue-bg">📖</div>
+        <div class="puzzle-meta">
+          <div class="puzzle-name">Clean Reader Mode</div>
+          <div class="puzzle-desc">Distraction-free dark article view</div>
+        </div>
+        <span class="puzzle-pill">Ready</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. Search Engine Switcher Popover -->
+  <div id="popover-engines" class="ext-popover engine-popover hidden">
+    <div class="popover-caption">Default Search Engine</div>
+    <button class="engine-opt active" data-engine="aegis"><span>🦊</span> Aegis Privacy Search (Instant + Zero Ads)</button>
+    <button class="engine-opt" data-engine="ddg"><span>🦆</span> DuckDuckGo</button>
+    <button class="engine-opt" data-engine="brave"><span>🦁</span> Brave Search</button>
+    <button class="engine-opt" data-engine="startpage"><span>✨</span> Startpage (Private Google)</button>
+    <button class="engine-opt" data-engine="wikipedia"><span>📚</span> Wikipedia</button>
+  </div>
+
+  <!-- 5. Container Picker Popover -->
+  <div id="popover-containers" class="ext-popover engine-popover hidden">
+    <div class="popover-caption">New Container Tab</div>
+    <button class="engine-opt" data-new-container="default"><span class="c-dot" style="background:#94a3b8"></span> Standard Tab</button>
+    <button class="engine-opt" data-new-container="personal"><span class="c-dot" style="background:#38bdf8"></span> Personal</button>
+    <button class="engine-opt" data-new-container="work"><span class="c-dot" style="background:#fb923c"></span> Work</button>
+    <button class="engine-opt" data-new-container="banking"><span class="c-dot" style="background:#34d399"></span> Banking</button>
+    <button class="engine-opt" data-new-container="private"><span class="c-dot" style="background:#c084fc"></span> Private Tab</button>
+  </div>
+
+  <!-- 6. Firefox Hamburger App Menu -->
+  <div id="popover-appmenu" class="ext-popover engine-popover app-menu-pos hidden">
+    <button class="engine-opt" id="menu-new-tab"><span>＋</span> New Tab</button>
+    <button class="engine-opt" id="menu-new-private"><span>🕶️</span> New Private Tab</button>
+    <button class="engine-opt" id="menu-sleep-inactive"><span>💤</span> Put Inactive Tabs to Sleep</button>
+    <button class="engine-opt" id="menu-protections"><span>🛡️</span> Privacy Protections Dashboard</button>
+    <button class="engine-opt" id="menu-check-updates"><span>🔄</span> Check for Updates <span class="menu-ver" id="menu-ver-label">v1.1.0</span></button>
+    <div class="menu-sep"></div>
+    <button class="engine-opt danger-opt" id="menu-panic-burn"><span>🔥</span> Clear Session &amp; Burn All Tabs</button>
+  </div>
+
+  <!-- MAIN BROWSER WORKSPACE -->
+  <div id="browser-body">
+    <!-- Clean Bookmarks & Containers Sidebar -->
+    <aside id="left-sidebar" class="collapsed">
+      <div class="sidebar-block">
+        <div class="sidebar-heading">BOOKMARKS</div>
+        <ul id="bookmarks-list" class="sidebar-list"></ul>
+      </div>
+      <div class="sidebar-block">
+        <div class="sidebar-heading">CONTAINERS</div>
+        <div class="container-stack">
+          <button class="container-pill-btn" data-container="personal"><span class="c-dot" style="background:#38bdf8"></span>Personal</button>
+          <button class="container-pill-btn" data-container="work"><span class="c-dot" style="background:#fb923c"></span>Work</button>
+          <button class="container-pill-btn" data-container="banking"><span class="c-dot" style="background:#34d399"></span>Banking</button>
+          <button class="container-pill-btn" data-container="private"><span class="c-dot" style="background:#c084fc"></span>Private</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Primary Content Area -->
+    <main id="viewport-area">
+      <!-- New Tab / SERP / Reader -->
+      <section id="internal-page"></section>
+
+      <!-- Real web content: a webview laid out by CSS (no bounds math, no z-order bugs) -->
+      <section id="web-viewport" class="hidden">
+        <webview id="site-view" src="about:blank"
+                 allowpopups
+                 webpreferences="contextIsolation=yes,sandbox=yes"
+                 style="width:100%;height:100%;display:flex;"></webview>
+      </section>
+
+      <section id="reader-view" class="hidden">
+        <div class="reader-bar">
+          <button id="btn-exit-reader" class="btn-ghost">← Back to Page</button>
+          <span class="reader-pill">Clean Reader View</span>
+        </div>
+        <article id="reader-article-container"></article>
+      </section>
+
+
+    </main>
+
+    <!-- Optional Right Notes Drawer -->
+    <aside id="notes-drawer" class="hidden">
+      <div class="notes-top">
+        <span>Private Notes</span>
+        <button id="btn-close-notes" class="chrome-icon-btn">✕</button>
+      </div>
+      <textarea id="scratchpad-area" placeholder="Write private notes, links, or ideas… (saved locally on your device)"></textarea>
+    </aside>
+  </div>
+
+  <!-- Custom Favorite Site Modal (Add / Edit Shortcut on Front Page) -->
+  <div id="modal-shortcut-backdrop" class="modal-backdrop hidden">
+    <div class="shortcut-modal">
+      <h3 id="shortcut-modal-title">Add Favorite Site</h3>
+      <label class="ext-label">Title</label>
+      <input id="shortcut-name-input" class="ext-input" type="text" placeholder="e.g. YouTube, Reddit, Twitch…" />
+      <label class="ext-label">Website URL</label>
+      <input id="shortcut-url-input" class="ext-input" type="text" placeholder="e.g. youtube.com" />
+      <div class="modal-actions">
+        <button id="btn-shortcut-cancel" class="btn-ghost" type="button">Cancel</button>
+        <button id="btn-shortcut-save" class="ntp-search-submit" type="button">Save Shortcut</button>
+      </div>
+    </div>
+  </div>
+  <script src="app-electron.js"></script>
+</body>
+</html>
